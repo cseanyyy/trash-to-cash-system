@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Trash to Cash — SM MOA Smart Waste & Telemetry Platform</title>
+    <style>
+        :root {
+            --primary-teal: #0A2822;
+            --primary-teal-light: #133B33;
+            --secondary-teal: #598C74;
+            --eco-lime: #A7F265;
+            --peso-gold: #F4B400;
+            --bg-canvas: #F4F8F2;
+            --surface-white: #FFFFFF;
+            --text-main: #0F1F1C;
+            --text-muted: #466057;
+            --border-color: #C8D8CE;
+            --success-green: #15803D;
+            --success-bg: #F0FDF4;
+            --warning-amber: #B45309;
+            --warning-bg: #FFFBEB;
+            --danger-red: #B91C1C;
+            --danger-bg: #FEF2F2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        /* ================= AUTH HOME SCREEN ================= */
+        .auth-screen {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            background-color: var(--bg-canvas);
+        }
+
+        @media (max-width: 900px) {
+            .auth-screen {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .auth-hero {
+            background: linear-gradient(155deg, var(--primary-teal) 0%, #103D34 65%, #1A564A 100%);
+            color: var(--surface-white);
+            padding: 48px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 4px solid var(--peso-gold);
+        }
+
+        @media (max-width: 900px) {
+            .auth-hero {
+                padding: 32px 24px;
+                border-right: none;
+                border-bottom: 4px solid var(--peso-gold);
+            }
+        }
+
+        .hero-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background-color: var(--primary-teal-light);
+            border: 2px solid var(--eco-lime);
+            color: var(--peso-gold);
+            font-weight: 800;
+            font-size: 1.45rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-brand h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--eco-lime);
+            letter-spacing: 0.3px;
+        }
+
+        .hero-copy {
+            margin: 40px 0;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            background-color: rgba(167, 242, 101, 0.14);
+            border: 1px solid var(--eco-lime);
+            color: var(--eco-lime);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .hero-copy h2 {
+            margin: 0 0 14px 0;
+            font-size: 2.1rem;
+            line-height: 1.22;
+            color: var(--surface-white);
+        }
+
+        .hero-copy p {
+            margin: 0 0 24px 0;
+            color: #CFE0D7;
+            font-size: 0.98rem;
+            max-width: 500px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            max-width: 520px;
+        }
+
+        .hero-feature-box {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(200, 216, 206, 0.25);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .hero-feature-box strong {
+            display: block;
+            color: var(--peso-gold);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .hero-feature-box span {
+            font-size: 0.8rem;
+            color: #D7E6DF;
+        }
+
+        .hero-footer {
+            font-size: 0.8rem;
+            color: #9FB9AE;
+        }
+
+        /* Right Side Auth Card */
+        .auth-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 24px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 10px 28px rgba(10, 40, 34, 0.08);
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--bg-canvas);
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+
+        .auth-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .auth-tab-btn.active {
+            background-color: var(--primary-teal);
+            color: var(--eco-lime);
+        }
+
+        .auth-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.35rem;
+            color: var(--primary-teal);
+        }
+
+        .auth-card .subtext {
+            margin: 0 0 20px 0;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .auth-error {
+            background-color: var(--danger-bg);
+            color: var(--danger-red);
+            border: 1px solid #FCA5A5;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        /* ================= MAIN APP SHELL ================= */
+        .app-shell {
+            display: none;
+        }
+
+        .top-utility-bar {
+            background-color: #061A16;
+            color: #CFE0D7;
+            font-size: 0.78rem;
+            padding: 6px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--eco-lime);
+            font-weight: 600;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--eco-lime);
+            box-shadow: 0 0 8px var(--eco-lime);
+        }
+
+        header {
+            background-color: var(--primary-teal);
+            color: var(--surface-white);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--secondary-teal);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-badge-sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--primary-teal-light);
+            border: 2px solid var(--eco-lime);
+            color: var(--peso-gold);
+            font-weight: 800;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--eco-lime);
+        }
+
+        .brand-subtitle {
+            margin: 0;
+            font-size: 0.76rem;
+            color: #B8CEC3;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #C8D8CE;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 6px 2px;
+            cursor: pointer;
+            border-bottom: 2.5px solid transparent;
+        }
+
+        nav button:hover {
+            color: var(--eco-lime);
+        }
+
+        nav button.active {
+            color: var(--surface-white);
+            font-weight: 700;
+            border-bottom-color: var(--peso-gold);
+        }
+
+        .user-session-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(200, 216, 206, 0.3);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .user-session-info {
+            font-size: 0.8rem;
+            color: var(--surface-white);
+        }
+
+        .user-role-tag {
+            color: var(--peso-gold);
+            font-weight: 700;
+        }
+
+        .btn-logout {
+            background-color: var(--peso-gold);
+            color: var(--primary-teal);
+            border: none;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .page-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 24px 32px 48px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .kpi-card {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 6px rgba(10, 40, 34, 0.04);
+        }
+
+        .kpi-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--primary-teal);
+        }
+
+        .kpi-value.amber { color: var(--warning-amber); }
+        .kpi-value.red { color: var(--danger-red); }
+
+        .kpi-meta {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .panel-card {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(10, 40, 34, 0.04);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+        }
+
+        .quick-actions-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.8fr 0.8fr 0.9fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .form-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            background-color: var(--surface-white);
+        }
+
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            border: 1.5px solid var(--border-color);
+            background-color: var(--surface-white);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pill-btn.active {
+            background-color: var(--primary-teal);
+            color: var(--eco-lime);
+            border-color: var(--primary-teal);
+        }
+
+        .bin-card {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 6px rgba(10, 40, 34, 0.04);
+        }
+
+        @media (max-width: 820px) {
+            .bin-card { flex-direction: column; align-items: stretch; }
+        }
+
+        .bin-main { flex: 1; }
+
+        .bin-header-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .bin-title {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+        }
+
+        .zone-tag {
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-color);
+            color: var(--primary-teal);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        .telemetry-line {
+            margin: 0 0 14px 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .meter-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .meter-track {
+            width: 260px;
+            max-width: 100%;
+            height: 12px;
+            background-color: #E2ECE6;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .status-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .status-badge.alert {
+            background-color: var(--danger-bg);
+            color: var(--danger-red);
+            border: 1px solid #FCA5A5;
+        }
+
+        .status-badge.dispatched {
+            background-color: var(--warning-bg);
+            color: var(--warning-amber);
+            border: 1px solid #FCD34D;
+        }
+
+        .status-badge.normal {
+            background-color: var(--success-bg);
+            color: var(--success-green);
+            border: 1px solid #86EFAC;
+        }
+
+        .bin-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 210px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.86rem;
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-full { width: 100%; }
+
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: var(--surface-white);
+            border: none;
+        }
+
+        .btn-primary:hover { background-color: var(--primary-teal-light); }
+
+        .btn-secondary {
+            background-color: var(--surface-white);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .btn-secondary:hover { background-color: var(--bg-canvas); }
+
+        .btn-danger {
+            background-color: var(--danger-red);
+            color: var(--surface-white);
+            border: none;
+        }
+
+        .btn-danger:hover { opacity: 0.92; }
+
+        .btn-sub-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        .btn-outline-teal {
+            background-color: var(--bg-canvas);
+            color: var(--primary-teal);
+            border: 1px solid var(--secondary-teal);
+        }
+
+        .btn-outline-red {
+            background-color: var(--danger-bg);
+            color: var(--danger-red);
+            border: 1px solid #FCA5A5;
+        }
+
+        .peak-banner {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--border-color);
+            border-left: 5px solid var(--peso-gold);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+        }
+
+        .tab-view { display: none; }
+        .tab-view.active { display: block; }
+
+        .bar-item { margin-bottom: 14px; }
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .bar-track {
+            height: 16px;
+            background-color: #E6EFEA;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .bar-progress {
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .zone-card {
+            background-color: var(--bg-canvas);
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        /* Account Management Layout */
+        .account-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 860px) {
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .danger-zone {
+            border-color: #FCA5A5;
+            background-color: #FFFDFD;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background-color: var(--primary-teal);
+            color: var(--eco-lime);
+            border: 1.5px solid var(--secondary-teal);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(10, 40, 34, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HOME SCREEN: LOGIN / SIGN UP ================= -->
+    <div id="auth-screen" class="auth-screen">
+        <section class="auth-hero">
+            <div class="hero-brand">
+                <div class="brand-badge">₱</div>
+                <h1>From Trash to Cash</h1>
+            </div>
+
+            <div class="hero-copy">
+                <span class="hero-pill">SM Mall of Asia Deployment</span>
+                <h2>Retrofittable IoT Multisensor Waste Monitoring</h2>
+                <p>
+                    Real-time chamber telemetry, ultrasonic + IR proximity false-positive filtering, and automated crew dispatch for SM Mall of Asia facility operations.
+                </p>
+
+                <div class="hero-features">
+                    <div class="hero-feature-box">
+                        <strong>Multisensor Data Fusion</strong>
+                        <span>Ultrasonic depth + time-sustained IR verification</span>
+                    </div>
+                    <div class="hero-feature-box">
+                        <strong>+35% Route Efficiency</strong>
+                        <span>Peak dining-window pickup optimization</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-footer">
+                Authorized Facility Operations &amp; Maintenance Portal • SM MOA Complex
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist">
+                    <button id="auth-tab-login" class="auth-tab-btn active" onclick="switchAuthMode('login')">Log In</button>
+                    <button id="auth-tab-signup" class="auth-tab-btn" onclick="switchAuthMode('signup')">Sign Up</button>
+                </div>
+
+                <div id="auth-error" class="auth-error" role="alert"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <h3>Welcome Back</h3>
+                    <p class="subtext">Sign in to access the SM MOA receptacle telemetry dashboard.</p>
+
+                    <div class="field-group">
+                        <label for="loginEmail">Work Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your work email" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" style="margin-top: 8px;">Sign In to Dashboard</button>
+                </form>
+
+                <!-- SIGN UP FORM -->
+                <form id="signup-form" onsubmit="handleSignup(event)" style="display: none;">
+                    <h3>Create Operator Account</h3>
+                    <p class="subtext">Register a new facility admin or maintenance crew profile.</p>
+
+                    <div class="field-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="e.g. Csean Cabangunay" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="operator@smmoa.ph" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signupRole">Facility Role</label>
+                        <select id="signupRole">
+                            <option value="Facility Admin">Facility Admin</option>
+                            <option value="Maintenance Crew">Maintenance Crew</option>
+                            <option value="Sustainability Officer">Sustainability Officer</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signupPassword">Password (min. 6 characters)</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password" minlength="6" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" style="margin-top: 8px;">Create Account &amp; Enter</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= AUTHENTICATED DASHBOARD SHELL ================= -->
+    <div id="app-shell" class="app-shell">
+        <div class="top-utility-bar">
+            <span>SM Mall of Asia Facility Operations • Retrofittable Multisensor Waste Telemetry</span>
+            <span class="live-indicator"><span class="live-dot"></span> <span id="connection-mode">Connecting to API...</span></span>
+        </div>
+
+        <header>
+            <div class="brand-group">
+                <div class="brand-badge-sm">₱</div>
+                <div>
+                    <h1 class="brand-title">From Trash to Cash</h1>
+                    <p class="brand-subtitle">Smart Receptacle Monitoring &amp; Dispatch Portal</p>
+                </div>
+            </div>
+
+            <nav aria-label="Primary Navigation">
+                <button id="tab-btn-dashboard" class="active" onclick="switchView('dashboard')">Dashboard</button>
+                <button id="tab-btn-monitor" onclick="switchView('monitor')">Bin Live Monitor</button>
+                <button id="tab-btn-analytics" onclick="switchView('analytics')">Analytics</button>
+                <button id="tab-btn-map" onclick="switchView('map')">Location Map</button>
+                <button id="tab-btn-account" onclick="switchView('account')">Account</button>
+            </nav>
+
+            <div class="user-session-box">
+                <div class="user-session-info">
+                    <span id="session-user-name">Operator</span> &bull; <span id="session-user-role" class="user-role-tag">Admin</span>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">Log Out</button>
+            </div>
+        </header>
+
+        <main class="page-container">
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Receptacles</div>
+                    <div class="kpi-value" id="kpi-active">0 Units Online</div>
+                    <div class="kpi-meta">Ultrasonic + IR sensor nodes</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Avg Fill Level</div>
+                    <div class="kpi-value amber" id="kpi-avg">0% Capacity</div>
+                    <div class="kpi-meta">Real-time chamber occupancy</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Dispatch Status</div>
+                    <div class="kpi-value red" id="kpi-dispatch">0 Units Requiring Pickup</div>
+                    <div class="kpi-meta">Threshold alert at &ge; 85% capacity</div>
+                </div>
+            </section>
+
+            <!-- EXECUTIVE DASHBOARD VIEW -->
+            <section id="view-dashboard" class="tab-view active">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Operations Overview &amp; Quick Actions</h2>
+                        <div class="quick-actions-row">
+                            <button class="btn btn-primary btn-sm" onclick="switchView('monitor')">Open Bin Live Monitor</button>
+                            <button class="btn btn-secondary btn-sm" onclick="loadReceptacles()">Refresh Telemetry</button>
+                        </div>
+                    </div>
+                    <p class="telemetry-line" style="margin: 0;">
+                        High-priority receptacles (&ge; 85% fill or active crew dispatch) are highlighted below for rapid pickup coordination.
+                    </p>
+                </div>
+
+                <div id="priority-bins-container"></div>
+
+                <div class="peak-banner">
+                    <span style="color: var(--peso-gold); font-size: 1.25rem; font-weight: 700;">&#9888;</span>
+                    <div>
+                        <strong>Peak Activity Window:</strong> 12:00 PM &ndash; 2:00 PM &amp; 6:00 PM &ndash; 8:00 PM (Dining hours). Collection route efficiency optimized by <strong>+35%</strong>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- BIN LIVE MONITOR VIEW (FULL CRUD + FILTER + SEARCH) -->
+            <section id="view-monitor" class="tab-view">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Register New Receptacle Node (Create)</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="loadReceptacles()">Refresh Telemetry</button>
+                    </div>
+                    <div class="form-grid">
+                        <input type="text" id="binIdInput" placeholder="Bin ID (e.g. BIN-05-MOA)">
+                        <input type="text" id="locationInput" placeholder="Location &amp; Zone (e.g. North Arcade, Zone 2)">
+                        <input type="number" id="fillInput" placeholder="Fill % (0-100)" min="0" max="100">
+                        <input type="number" id="depthInput" placeholder="Depth (cm)" min="0" step="0.1">
+                        <button class="btn btn-primary" onclick="handleCreateBin()">+ Add Receptacle</button>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-pills">
+                        <button class="pill-btn active" id="filter-all" onclick="setFilter('all')">All Receptacles</button>
+                        <button class="pill-btn" id="filter-alert" onclick="setFilter('alert')">Alerts (&ge; 85%)</button>
+                        <button class="pill-btn" id="filter-dispatched" onclick="setFilter('dispatched')">Dispatched</button>
+                    </div>
+                    <div style="min-width: 220px;">
+                        <input type="text" id="searchInput" placeholder="Search Bin ID or location..." oninput="renderFilteredBins()">
+                    </div>
+                </div>
+
+                <div id="bins-container"></div>
+            </section>
+
+            <!-- ANALYTICS VIEW -->
+            <section id="view-analytics" class="tab-view">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Receptacle Fill Distribution &amp; Sensor Fusion Telemetry</h2>
+                    </div>
+                    <p class="telemetry-line">
+                        Ultrasonic depth and IR proximity time-sustained filtering reduce false full-bin alerts during peak mall foot traffic.
+                    </p>
+                    <div id="analytics-container"></div>
+                </div>
+            </section>
+
+            <!-- LOCATION MAP VIEW -->
+            <section id="view-map" class="tab-view">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h2 class="panel-title">SM Mall of Asia — Deployed Receptacle Zones</h2>
+                    </div>
+                    <p class="telemetry-line">
+                        Overview of retrofitted smart receptacles across mall zones and their current pickup status.
+                    </p>
+                    <div id="zones-container" class="zone-grid"></div>
+                </div>
+            </section>
+
+            <!-- ACCOUNT SETTINGS VIEW (UPDATE PASSWORD & DELETE ACCOUNT) -->
+            <section id="view-account" class="tab-view">
+                <div class="panel-card" style="margin-bottom: 18px;">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Operator Profile Summary</h2>
+                    </div>
+                    <p class="telemetry-line" style="margin: 0;">
+                        <strong>Name:</strong> <span id="account-profile-name">-</span> &nbsp;|&nbsp;
+                        <strong>Email:</strong> <span id="account-profile-email">-</span> &nbsp;|&nbsp;
+                        <strong>Role:</strong> <span id="account-profile-role">-</span>
+                    </p>
+                </div>
+
+                <div class="account-grid">
+                    <!-- CHANGE PASSWORD -->
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Change Password (Update)</h2>
+                        </div>
+                        <form id="change-password-form" onsubmit="handleChangePassword(event)">
+                            <div class="field-group">
+                                <label for="currentPasswordInput">Current Password</label>
+                                <input type="password" id="currentPasswordInput" placeholder="Enter current password" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="newPasswordInput">New Password (min. 6 characters)</label>
+                                <input type="password" id="newPasswordInput" placeholder="Enter new password" minlength="6" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="confirmNewPasswordInput">Confirm New Password</label>
+                                <input type="password" id="confirmNewPasswordInput" placeholder="Re-enter new password" minlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Update Password</button>
+                        </form>
+                    </div>
+
+                    <!-- DELETE ACCOUNT -->
+                    <div class="panel-card danger-zone">
+                        <div class="panel-header">
+                            <h2 class="panel-title" style="color: var(--danger-red);">Delete Account (Permanent)</h2>
+                        </div>
+                        <p class="telemetry-line">
+                            Permanently removes your operator profile from the database. Enter your current password to confirm.
+                        </p>
+                        <form id="delete-account-form" onsubmit="handleDeleteAccount(event)">
+                            <div class="field-group">
+                                <label for="deleteAccountPasswordInput">Confirm Password</label>
+                                <input type="password" id="deleteAccountPasswordInput" placeholder="Enter password to delete account" required>
+                            </div>
+                            <button type="submit" class="btn btn-danger btn-full">Delete My Account</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const SESSION_KEY = 'ttc_active_user';
+        const LOCAL_USERS_KEY = 'ttc_local_users';
+
+        const fallbackBins = [
+            {
+                binId: "BIN-04-MOA",
+                location: "Main Atrium Food Hall (Zone 3)",
+                fillLevel: 92,
+                ultrasonicDepth: 91.5,
+                irBlockedMinutes: 5,
+                fusionStatus: "Alert Triggered",
+                dispatchStatus: "Pending Pickup"
+            },
+            {
+                binId: "BIN-01-MOA",
+                location: "South Entertainment Mall Entrance (Zone 1)",
+                fillLevel: 64,
+                ultrasonicDepth: 61.0,
+                irBlockedMinutes: 1,
+                fusionStatus: "Normal",
+                dispatchStatus: "Normal"
+            },
+            {
+                binId: "BIN-09-MOA",
+                location: "SM By The Bay Sunset Strip (Zone 4)",
+                fillLevel: 48,
+                ultrasonicDepth: 45.2,
+                irBlockedMinutes: 0,
+                fusionStatus: "Normal",
+                dispatchStatus: "Normal"
+            }
+        ];
+
+        let allBins = [];
+        let activeFilter = 'all';
+        let usingFallback = false;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        // ================= AUTHENTICATION & ACCOUNT CRUD LOGIC =================
+
+        function switchAuthMode(mode) {
+            const errorBox = document.getElementById('auth-error');
+            errorBox.style.display = 'none';
+
+            const isLogin = mode === 'login';
+            document.getElementById('auth-tab-login').classList.toggle('active', isLogin);
+            document.getElementById('auth-tab-signup').classList.toggle('active', !isLogin);
+            document.getElementById('login-form').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('signup-form').style.display = isLogin ? 'none' : 'block';
+        }
+
+        function showAuthError(msg) {
+            const errorBox = document.getElementById('auth-error');
+            errorBox.textContent = msg;
+            errorBox.style.display = 'block';
+        }
+
+        function getBrowserUsers() {
+            const saved = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '[]');
+            if (!saved.some(u => u.email === 'admin@smmoa.ph')) {
+                saved.push({
+                    fullName: 'SM MOA Operations Lead',
+                    email: 'admin@smmoa.ph',
+                    role: 'Facility Admin',
+                    password: ''
+                });
+                localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(saved));
+            }
+            return saved;
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showAuthError(data.error || 'Invalid credentials.');
+                    return;
+                }
+                enterDashboard(data.user);
+            } catch (err) {
+                const users = getBrowserUsers();
+                const match = users.find(u => u.email === email && u.password === password);
+                if (!match) {
+                    showAuthError('Invalid email or password.');
+                    return;
+                }
+                enterDashboard({ fullName: match.fullName, email: match.email, role: match.role });
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const role = document.getElementById('signupRole').value;
+            const password = document.getElementById('signupPassword').value;
+
+            try {
+                const res = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, role, password })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showAuthError(data.error || 'Registration failed.');
+                    return;
+                }
+                enterDashboard(data.user);
+            } catch (err) {
+                const users = getBrowserUsers();
+                if (users.some(u => u.email === email)) {
+                    showAuthError('An account with this email already exists.');
+                    return;
+                }
+                users.push({ fullName, email, role, password });
+                localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+                enterDashboard({ fullName, email, role });
+            }
+        }
+
+        async function handleChangePassword(event) {
+            event.preventDefault();
+            const activeUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            if (!activeUser || !activeUser.email) {
+                showToast('No active user session found.');
+                return;
+            }
+
+            const currentPassword = document.getElementById('currentPasswordInput').value;
+            const newPassword = document.getElementById('newPasswordInput').value;
+            const confirmPassword = document.getElementById('confirmNewPasswordInput').value;
+
+            if (newPassword.length < 6) {
+                showToast('New password must be at least 6 characters.');
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                showToast('New passwords do not match.');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/auth/password', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: activeUser.email,
+                        currentPassword,
+                        newPassword
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Could not update password.');
+                    return;
+                }
+                document.getElementById('change-password-form').reset();
+                showToast(data.message || 'Password updated successfully.');
+            } catch (err) {
+                const users = getBrowserUsers();
+                const idx = users.findIndex(u => u.email === activeUser.email && u.password === currentPassword);
+                if (idx === -1) {
+                    showToast('Current password is incorrect.');
+                    return;
+                }
+                users[idx].password = newPassword;
+                localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+                document.getElementById('change-password-form').reset();
+                showToast('Password updated successfully.');
+            }
+        }
+
+        async function handleDeleteAccount(event) {
+            event.preventDefault();
+            const activeUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            if (!activeUser || !activeUser.email) {
+                showToast('No active user session found.');
+                return;
+            }
+
+            const password = document.getElementById('deleteAccountPasswordInput').value;
+            if (!confirm('Are you sure you want to permanently delete your account?')) {
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/auth/account', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: activeUser.email,
+                        password
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Could not delete account.');
+                    return;
+                }
+                document.getElementById('delete-account-form').reset();
+                showToast('Account deleted permanently.');
+                handleLogout();
+            } catch (err) {
+                const users = getBrowserUsers();
+                const idx = users.findIndex(u => u.email === activeUser.email && u.password === password);
+                if (idx === -1) {
+                    showToast('Invalid password. Account deletion cancelled.');
+                    return;
+                }
+                users.splice(idx, 1);
+                localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+                document.getElementById('delete-account-form').reset();
+                showToast('Account deleted permanently.');
+                handleLogout();
+            }
+        }
+
+        function enterDashboard(user) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+            document.getElementById('session-user-name').textContent = user.fullName;
+            document.getElementById('session-user-role').textContent = user.role;
+
+            document.getElementById('account-profile-name').textContent = user.fullName;
+            document.getElementById('account-profile-email').textContent = user.email;
+            document.getElementById('account-profile-role').textContent = user.role;
+
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-shell').style.display = 'block';
+            showToast(`Signed in as ${user.fullName}`);
+            loadReceptacles();
+        }
+
+        function handleLogout() {
+            localStorage.removeItem(SESSION_KEY);
+            document.getElementById('app-shell').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'grid';
+            document.getElementById('loginPassword').value = '';
+            switchView('dashboard');
+            switchAuthMode('login');
+        }
+
+        // ================= DASHBOARD & CRUD LOGIC =================
+
+        function switchView(viewName) {
+            const tabMap = {
+                dashboard: 'tab-btn-dashboard',
+                monitor: 'tab-btn-monitor',
+                analytics: 'tab-btn-analytics',
+                map: 'tab-btn-map',
+                account: 'tab-btn-account'
+            };
+
+            const viewMap = {
+                dashboard: 'view-dashboard',
+                monitor: 'view-monitor',
+                analytics: 'view-analytics',
+                map: 'view-map',
+                account: 'view-account'
+            };
+
+            Object.values(tabMap).forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+            document.getElementById(tabMap[viewName]).classList.add('active');
+
+            document.querySelectorAll('.tab-view').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(viewMap[viewName]).classList.add('active');
+        }
+
+        function setFilter(filterName) {
+            activeFilter = filterName;
+            ['all', 'alert', 'dispatched'].forEach(key => {
+                document.getElementById('filter-' + key).classList.toggle('active', key === filterName);
+            });
+            renderFilteredBins();
+        }
+
+        async function loadReceptacles() {
+            try {
+                const response = await fetch('/api/receptacles');
+                if (!response.ok) throw new Error('API response not OK');
+                allBins = await response.json();
+                usingFallback = false;
+                document.getElementById('connection-mode').textContent = 'Live Server Connected (localhost:5000)';
+            } catch (err) {
+                if (!usingFallback || allBins.length === 0) {
+                    allBins = [...fallbackBins];
+                }
+                usingFallback = true;
+                document.getElementById('connection-mode').textContent = 'Preview Mode (Run npm start for live API)';
+            }
+
+            updateKPIs();
+            renderPriorityDashboard();
+            renderFilteredBins();
+            renderAnalytics();
+            renderZones();
+        }
+
+        function updateKPIs() {
+            const count = allBins.length;
+            document.getElementById('kpi-active').textContent = `${count} ${count === 1 ? 'Unit Online' : 'Units Online'}`;
+
+            const avg = count
+                ? Math.round(allBins.reduce((sum, item) => sum + Number(item.fillLevel || 0), 0) / count)
+                : 0;
+            document.getElementById('kpi-avg').textContent = `${avg}% Capacity`;
+
+            const needsPickup = allBins.filter(item => Number(item.fillLevel) >= 85 && item.dispatchStatus !== 'Dispatched').length;
+            document.getElementById('kpi-dispatch').textContent = `${needsPickup} ${needsPickup === 1 ? 'Unit Requiring Pickup' : 'Units Requiring Pickup'}`;
+        }
+
+        function renderPriorityDashboard() {
+            const container = document.getElementById('priority-bins-container');
+            const priorityBins = allBins.filter(bin =>
+                Number(bin.fillLevel || 0) >= 85 || bin.dispatchStatus === 'Dispatched'
+            );
+
+            if (priorityBins.length === 0) {
+                container.innerHTML = `
+                    <div class="bin-card">
+                        <div class="bin-main">
+                            <h3 class="bin-title">All Receptacles Within Normal Thresholds</h3>
+                            <p class="telemetry-line" style="margin:0;">No bins are at or above 85% fill capacity and no active crew dispatches are pending.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = priorityBins.map(bin => {
+                const fill = Number(bin.fillLevel || 0);
+                const isCritical = fill >= 85;
+                const isDispatched = bin.dispatchStatus === 'Dispatched';
+                const fillColor = isCritical
+                    ? 'var(--danger-red)'
+                    : (fill >= 60 ? 'var(--peso-gold)' : 'var(--secondary-teal)');
+                const badgeClass = isDispatched ? 'dispatched' : (isCritical ? 'alert' : 'normal');
+                const badgeText = isDispatched
+                    ? `${fill}% Full (Crew Dispatched)`
+                    : `${fill}% Full (Alert Triggered)`;
+                const primaryBtnLabel = isDispatched
+                    ? 'Mark Emptied (Reset 0%)'
+                    : 'Dispatch Crew to Zone';
+
+                return `
+                    <article class="bin-card">
+                        <div class="bin-main">
+                            <div class="bin-header-line">
+                                <h3 class="bin-title">Bin ID: ${bin.binId}</h3>
+                                <span class="zone-tag">${bin.location}</span>
+                            </div>
+                            <p class="telemetry-line">
+                                <strong>Priority Telemetry:</strong> Ultrasonic depth (${bin.ultrasonicDepth}cm) &bull; Dispatch Status: <strong>${bin.dispatchStatus}</strong>.
+                            </p>
+                            <div class="meter-wrap">
+                                <div class="meter-track">
+                                    <div class="meter-fill" style="width: ${Math.min(100, Math.max(0, fill))}%; background-color: ${fillColor};"></div>
+                                </div>
+                                <span class="status-badge ${badgeClass}">${badgeText}</span>
+                            </div>
+                        </div>
+                        <div class="bin-actions">
+                            <button class="btn btn-primary" onclick="handleDispatch('${bin.binId}')">${primaryBtnLabel}</button>
+                            <button class="btn btn-secondary" onclick="switchView('monitor')">Manage in Live Monitor</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderFilteredBins() {
+            const searchTerm = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const filtered = allBins.filter(bin => {
+                const matchesSearch =
+                    bin.binId.toLowerCase().includes(searchTerm) ||
+                    bin.location.toLowerCase().includes(searchTerm);
+
+                if (!matchesSearch) return false;
+                if (activeFilter === 'alert') return Number(bin.fillLevel) >= 85 && bin.dispatchStatus !== 'Dispatched';
+                if (activeFilter === 'dispatched') return bin.dispatchStatus === 'Dispatched';
+                return true;
+            });
+
+            const container = document.getElementById('bins-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bin-card">
+                        <div class="bin-main">
+                            <h3 class="bin-title">No matching receptacles</h3>
+                            <p class="telemetry-line" style="margin:0;">Try clearing your filter or register a new receptacle above.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(bin => {
+                const fill = Number(bin.fillLevel || 0);
+                const isCritical = fill >= 85;
+                const isDispatched = bin.dispatchStatus === 'Dispatched';
+
+                const fillColor = isCritical
+                    ? 'var(--danger-red)'
+                    : (fill >= 60 ? 'var(--peso-gold)' : 'var(--secondary-teal)');
+
+                const badgeClass = isDispatched ? 'dispatched' : (isCritical ? 'alert' : 'normal');
+                const badgeText = isDispatched
+                    ? `${fill}% Full (Crew Dispatched)`
+                    : (isCritical ? `${fill}% Full (Alert Triggered)` : `${fill}% Full (${bin.fusionStatus || 'Normal'})`);
+
+                const primaryBtnLabel = isDispatched
+                    ? 'Mark Emptied (Reset 0%)'
+                    : 'Dispatch Crew to Zone';
+
+                return `
+                    <article class="bin-card">
+                        <div class="bin-main">
+                            <div class="bin-header-line">
+                                <h3 class="bin-title">Bin ID: ${bin.binId}</h3>
+                                <span class="zone-tag">${bin.location}</span>
+                            </div>
+                            <p class="telemetry-line">
+                                <strong>Multisensor Data Fusion:</strong> Ultrasonic depth (${bin.ultrasonicDepth}cm) + IR proximity blocked for ${bin.irBlockedMinutes}+ min (false positive filter passed).
+                            </p>
+                            <div class="meter-wrap">
+                                <div class="meter-track">
+                                    <div class="meter-fill" style="width: ${Math.min(100, Math.max(0, fill))}%; background-color: ${fillColor};"></div>
+                                </div>
+                                <span class="status-badge ${badgeClass}">${badgeText}</span>
+                            </div>
+                        </div>
+                        <div class="bin-actions">
+                            <button class="btn btn-primary" onclick="handleDispatch('${bin.binId}')">${primaryBtnLabel}</button>
+                            <button class="btn btn-secondary" onclick="switchView('analytics')">View Analytics Graph</button>
+                            <div class="btn-sub-row">
+                                <button class="btn btn-sm btn-outline-teal" onclick="handleEditFill('${bin.binId}', ${fill})">Edit Fill %</button>
+                                <button class="btn btn-sm btn-outline-red" onclick="handleDeleteBin('${bin.binId}')">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderAnalytics() {
+            const container = document.getElementById('analytics-container');
+            container.innerHTML = allBins.map(bin => {
+                const fill = Number(bin.fillLevel || 0);
+                const color = fill >= 85 ? 'var(--danger-red)' : (fill >= 60 ? 'var(--peso-gold)' : 'var(--primary-teal)');
+                return `
+                    <div class="bar-item">
+                        <div class="bar-meta">
+                            <span>${bin.binId} &mdash; ${bin.location}</span>
+                            <span>${fill}% Capacity (${bin.ultrasonicDepth} cm)</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-progress" style="width: ${Math.min(100, Math.max(0, fill))}%; background-color: ${color};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderZones() {
+            const container = document.getElementById('zones-container');
+            container.innerHTML = allBins.map(bin => {
+                const fill = Number(bin.fillLevel || 0);
+                const alertColor = fill >= 85 ? 'var(--danger-red)' : 'var(--success-green)';
+                return `
+                    <div class="zone-card">
+                        <div style="font-weight: 700; color: var(--primary-teal); margin-bottom: 4px;">${bin.binId}</div>
+                        <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">${bin.location}</div>
+                        <div style="font-size: 0.84rem; font-weight: 700; color: ${alertColor};">
+                            Fill: ${fill}% &bull; Status: ${bin.dispatchStatus}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleCreateBin() {
+            const binId = document.getElementById('binIdInput').value.trim().toUpperCase();
+            const location = document.getElementById('locationInput').value.trim();
+            const fillRaw = document.getElementById('fillInput').value;
+            const depthRaw = document.getElementById('depthInput').value;
+
+            if (!binId || !location || fillRaw === '') {
+                showToast('Please enter Bin ID, Location, and Fill %.');
+                return;
+            }
+
+            const fillLevel = Math.min(100, Math.max(0, Number(fillRaw)));
+            const ultrasonicDepth = depthRaw === '' ? fillLevel : Math.max(0, Number(depthRaw));
+            const payload = {
+                binId,
+                location,
+                fillLevel,
+                ultrasonicDepth,
+                irBlockedMinutes: fillLevel >= 85 ? 5 : 0,
+                fusionStatus: fillLevel >= 85 ? 'Alert Triggered' : 'Normal',
+                dispatchStatus: fillLevel >= 85 ? 'Pending Pickup' : 'Normal'
+            };
+
+            if (!usingFallback) {
+                try {
+                    const res = await fetch('/api/receptacles', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) {
+                        const err = await res.json();
+                        showToast(err.error || 'Could not create receptacle.');
+                        return;
+                    }
+                    document.getElementById('binIdInput').value = '';
+                    document.getElementById('locationInput').value = '';
+                    document.getElementById('fillInput').value = '';
+                    document.getElementById('depthInput').value = '';
+                    showToast(`Created ${binId}.`);
+                    await loadReceptacles();
+                    return;
+                } catch (e) {
+                    usingFallback = true;
+                }
+            }
+
+            allBins.unshift(payload);
+            document.getElementById('binIdInput').value = '';
+            document.getElementById('locationInput').value = '';
+            document.getElementById('fillInput').value = '';
+            document.getElementById('depthInput').value = '';
+            showToast(`Added ${binId} in preview mode.`);
+            updateKPIs();
+            renderPriorityDashboard();
+            renderFilteredBins();
+            renderAnalytics();
+            renderZones();
+        }
+
+        async function handleDispatch(binId) {
+            const target = allBins.find(b => b.binId === binId);
+            if (!target) return;
+
+            const isDispatched = target.dispatchStatus === 'Dispatched';
+            const updates = isDispatched
+                ? { fillLevel: 0, ultrasonicDepth: 0, irBlockedMinutes: 0, fusionStatus: 'Normal', dispatchStatus: 'Normal' }
+                : { dispatchStatus: 'Dispatched' };
+
+            if (!usingFallback) {
+                try {
+                    const res = await fetch(`/api/receptacles/${binId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updates)
+                    });
+                    if (res.ok) {
+                        showToast(isDispatched ? `${binId} reset to 0% empty.` : `Crew dispatched to ${binId}.`);
+                        await loadReceptacles();
+                        return;
+                    }
+                } catch (e) {
+                    usingFallback = true;
+                }
+            }
+
+            Object.assign(target, updates);
+            showToast(isDispatched ? `${binId} reset to 0% empty.` : `Crew dispatched to ${binId}.`);
+            updateKPIs();
+            renderPriorityDashboard();
+            renderFilteredBins();
+            renderAnalytics();
+            renderZones();
+        }
+
+        async function handleEditFill(binId, currentFill) {
+            const input = prompt(`Update fill percentage (0-100) for ${binId}:`, currentFill);
+            if (input === null) return;
+            const parsed = Number(input);
+            if (Number.isNaN(parsed) || parsed < 0 || parsed > 100) {
+                showToast('Enter a valid number between 0 and 100.');
+                return;
+            }
+
+            const updates = {
+                fillLevel: parsed,
+                ultrasonicDepth: parsed,
+                irBlockedMinutes: parsed >= 85 ? 5 : 0,
+                fusionStatus: parsed >= 85 ? 'Alert Triggered' : 'Normal',
+                dispatchStatus: parsed >= 85 ? 'Pending Pickup' : 'Normal'
+            };
+
+            if (!usingFallback) {
+                try {
+                    const res = await fetch(`/api/receptacles/${binId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updates)
+                    });
+                    if (res.ok) {
+                        showToast(`Updated ${binId} fill level to ${parsed}%.`);
+                        await loadReceptacles();
+                        return;
+                    }
+                } catch (e) {
+                    usingFallback = true;
+                }
+            }
+
+            const target = allBins.find(b => b.binId === binId);
+            if (target) Object.assign(target, updates);
+            showToast(`Updated ${binId} fill level to ${parsed}%.`);
+            updateKPIs();
+            renderPriorityDashboard();
+            renderFilteredBins();
+            renderAnalytics();
+            renderZones();
+        }
+
+        async function handleDeleteBin(binId) {
+            if (!confirm(`Delete ${binId} from monitoring?`)) return;
+
+            if (!usingFallback) {
+                try {
+                    const res = await fetch(`/api/receptacles/${binId}`, { method: 'DELETE' });
+                    if (res.ok) {
+                        showToast(`Deleted ${binId}.`);
+                        await loadReceptacles();
+                        return;
+                    }
+                } catch (e) {
+                    usingFallback = true;
+                }
+            }
+
+            allBins = allBins.filter(b => b.binId !== binId);
+            showToast(`Deleted ${binId}.`);
+            updateKPIs();
+            renderPriorityDashboard();
+            renderFilteredBins();
+            renderAnalytics();
+            renderZones();
+        }
+
+        // Restore active session on page load if logged in
+        (function initSession() {
+            const savedUser = localStorage.getItem(SESSION_KEY);
+            if (savedUser) {
+                try {
+                    enterDashboard(JSON.parse(savedUser));
+                } catch (e) {
+                    localStorage.removeItem(SESSION_KEY);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
